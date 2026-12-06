@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빈 왕좌, 앉을 사람 구함 | 외발 거위 여관 게시판</title>
+<meta name="description" content="왕좌가 다섯 해째 비었습니다. 지원은 여관에서. 무게 여섯, 웃음 넷의 중세 판타지 군상극.">
+<meta property="og:title" content="빈 왕좌, 앉을 사람 구함">
+<meta property="og:description" content="왕좌가 다섯 해째 비었습니다. 지원은 여관에서.">
+<meta property="og:image" content="https://quinnlee2001.github.io/emptythrone/images/title.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#2b1e14; --wood2:#3a2a1c; --grain:#221710; --parch:#f1e6cb; --parch2:#e6d6b0; --ink:#2a1f15; --dim:#6a5741;
+  --navy:#1c2c52; --navy2:#141f3b; --silver:#cfd6e2; --wax:#8a2a22; --gold:#b98a2c; --cream:#f7efd9;
+  --c-navy:#2f4f96; --c-wine:#8a2a2a; --c-teal:#1f6e68; --c-gold:#a57f22; --c-moss:#52702f; --c-grey:#5d5a55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:3.6rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--wood);color:var(--ink);font-family:"Gowun Batang",serif;font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word;
+  background-image:repeating-linear-gradient(92deg,transparent 0 37px,rgba(0,0,0,.16) 37px 39px,transparent 39px 88px,rgba(255,220,170,.035) 88px 90px),linear-gradient(180deg,var(--wood2),var(--wood))}
+body.locked{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:"Song Myung","Gowun Batang",serif;font-weight:400;margin:0}
+p{margin:0 0 1rem}
+code{font-family:ui-monospace,"D2Coding","Noto Sans Mono CJK KR",monospace;font-size:.86em;background:rgba(42,31,21,.09);padding:.1em .35em;border-radius:3px;word-break:break-all}
+
+/* 입장 화면 */
+#gate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:1.2rem;background:var(--wood);
+  background-image:repeating-linear-gradient(92deg,transparent 0 37px,rgba(0,0,0,.2) 37px 39px,transparent 39px 88px,rgba(255,220,170,.04) 88px 90px),radial-gradient(ellipse at 50% 40%,#4a3523,#22160e 78%)}
+.js #gate{display:flex}
+#gate.gone{opacity:0;pointer-events:none;transition:opacity .5s ease .55s}
+.board{position:relative;width:min(100%,34rem);text-align:center}
+.old{position:absolute;width:44%;padding:.7rem .8rem;background:#d9c9a3;color:rgba(42,31,21,.42);font-size:.82rem;line-height:1.5;filter:blur(.6px);box-shadow:2px 3px 6px rgba(0,0,0,.4)}
+.old.a{left:-4%;top:-3.4rem;transform:rotate(-5deg)}
+.old.b{right:-5%;top:-2.2rem;transform:rotate(4deg)}
+.old.c{left:6%;bottom:-3rem;transform:rotate(3deg);width:38%}
+.note{position:relative;margin:0 auto;padding:2.2rem 1.4rem 1.6rem;background:var(--cream);color:var(--ink);box-shadow:4px 6px 14px rgba(0,0,0,.55);transform:rotate(-1.2deg);transform-origin:50% 0}
+.note::before{content:"";position:absolute;left:50%;top:.55rem;width:1rem;height:1rem;margin-left:-.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9534a,var(--wax) 60%,#4d1511);box-shadow:1px 2px 3px rgba(0,0,0,.5)}
+.note .hand{font-family:"Nanum Pen Script",cursive;font-size:clamp(1.7rem,6.4vw,2.3rem);line-height:1.35;margin:0}
+#gate.gone .note{animation:fall .7s cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes fall{20%{transform:rotate(7deg)}100%{transform:translateY(120vh) rotate(24deg);opacity:.2}}
+.gateline{position:relative;margin:1.6rem 0 1.1rem;color:var(--parch2);font-size:1.02rem}
+.gateline b{display:block;font-weight:400;font-size:.88rem;color:#b9a27d;margin-top:.2rem}
+#tear{position:relative;font:inherit;font-family:"Song Myung",serif;font-size:1.25rem;padding:.55rem 1.8rem;color:var(--cream);background:var(--wax);border:2px solid #c9a36a;border-radius:2px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.45)}
+#tear:hover{background:#a23229}
+
+/* 머리 */
+header{position:relative;text-align:center;padding:3.6rem 1rem 2.6rem;color:var(--cream);
+  background:radial-gradient(ellipse at 50% 0%,rgba(207,214,226,.16),transparent 62%),linear-gradient(180deg,var(--navy2),var(--navy) 55%,#17223f);border-bottom:6px solid var(--grain)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--silver) 0 14px,transparent 14px 28px);opacity:.28}
+.flag{display:inline-block;margin-bottom:1.1rem;padding:.1rem 1rem;border:1px solid var(--silver);color:var(--silver);font-size:.92rem;letter-spacing:.24em}
+h1 img{display:block;width:min(100%,36rem);height:auto;margin:0 auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.one{margin:1.2rem auto 0;font-size:1.2rem;color:#f0d9a0}
+.genre{margin:.4rem auto 0;color:var(--silver);font-size:.98rem}
+.nums{list-style:none;margin:1.8rem auto 0;padding:0;max-width:34rem;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(10,16,34,.6);border:1px solid rgba(207,214,226,.45)}
+.nums li{padding:.6rem .2rem;border-left:1px solid rgba(207,214,226,.25);line-height:1.25}
+.nums li:first-child{border-left:0}
+.nums b{display:block;font-family:"Song Myung",serif;font-weight:400;font-size:2rem;color:#f0d9a0}
+.nums span{font-size:.92rem}
+
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.2rem;padding:0 .5rem;background:var(--grain);border-bottom:2px solid #5a4330;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{display:block;padding:.6rem .7rem;color:var(--parch2);text-decoration:none;white-space:nowrap;font-size:1rem}
+nav a:hover{color:#fff}
+.play{margin-left:auto;flex-shrink:0;padding:.22rem .8rem;font-size:.92rem;white-space:nowrap;color:#cbb892;border:1px dashed #8a7455;background:rgba(0,0,0,.25);cursor:not-allowed}
+
+main{max-width:68rem;margin:0 auto;padding:2.2rem 1rem 1rem}
+section{position:relative;margin:0 0 2.6rem;padding:2rem 1.6rem 1.4rem;background:var(--parch);box-shadow:5px 7px 0 rgba(0,0,0,.35);
+  background-image:radial-gradient(ellipse at 12% 8%,rgba(185,138,44,.10),transparent 42%),radial-gradient(ellipse at 90% 96%,rgba(138,42,34,.07),transparent 46%)}
+section::before{content:"";position:absolute;left:50%;top:-.5rem;width:1rem;height:1rem;margin-left:-.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4c070,var(--gold) 55%,#5c4112);box-shadow:1px 2px 3px rgba(0,0,0,.5)}
+h2{font-size:1.9rem;line-height:1.25;margin:0 0 1.1rem;padding-bottom:.45rem;border-bottom:3px double var(--ink)}
+h2 small{font-family:"Nanum Pen Script",cursive;font-size:1.35rem;color:var(--wax);margin-left:.6rem;white-space:nowrap}
+h3{font-size:1.3rem;line-height:1.3}
+.sub{margin:1.6rem 0 .6rem;font-size:1.35rem;color:var(--navy)}
+.sub::before{content:"❧ ";color:var(--gold)}
+ul.plain{margin:0 0 1rem;padding-left:1.15rem}
+ul.plain li{margin:.35rem 0}
+ul.plain b{color:var(--navy)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr))}
+
+.fac{padding:1rem 1.1rem .4rem;background:var(--cream);border-top:.5rem solid var(--c);box-shadow:2px 3px 0 rgba(42,31,21,.25)}
+.fac.navy{--c:var(--c-navy)}.fac.wine{--c:var(--c-wine)}.fac.teal{--c:var(--c-teal)}.fac.gold{--c:var(--c-gold)}.fac.moss{--c:var(--c-moss)}
+.fac h3{color:var(--c)}
+.fac .lead{margin:.1rem 0 .6rem;color:var(--dim);font-size:.95rem}
+.fac dl{margin:0 0 .7rem;display:grid;grid-template-columns:auto 1fr;gap:.25rem .7rem;font-size:.97rem}
+.fac dt{color:var(--c);font-weight:700;white-space:nowrap}
+.fac dd{margin:0}
+.fac p:last-child{font-size:.97rem}
+
+.place{padding:.9rem 1rem .2rem;background:var(--cream);border-left:.45rem solid var(--c);box-shadow:2px 3px 0 rgba(42,31,21,.25)}
+.place.p0{--c:var(--c-moss)}.place.p1{--c:var(--c-wine)}.place.p2{--c:var(--c-navy)}.place.p3{--c:var(--c-teal)}.place.p4{--c:var(--c-gold)}
+.place p{font-size:.97rem}
+
+.ladder{list-style:none;margin:0 0 1.2rem;padding:0;counter-reset:r}
+.ladder li{counter-increment:r;display:grid;grid-template-columns:2.2rem 6.2rem 1fr;gap:.2rem .6rem;align-items:baseline;padding:.6rem .4rem;border-bottom:1px dashed rgba(42,31,21,.35)}
+.ladder li::before{content:counter(r);font-family:"Song Myung",serif;font-size:1.5rem;color:var(--gold);text-align:center}
+.ladder b{font-family:"Song Myung",serif;font-weight:400;font-size:1.3rem;color:var(--navy)}
+
+.ledger{margin:.4rem 0 1.2rem;padding:.9rem 1rem;background:#1b1611;color:#eadfc4;font-family:ui-monospace,"D2Coding","Noto Sans Mono CJK KR",monospace;font-size:.86rem;line-height:1.7;border-left:.4rem solid var(--gold);white-space:pre-wrap;word-break:break-all}
+.ledger .cap{display:block;color:#b9a27d;font-family:"Gowun Batang",serif;font-size:.9rem;margin-bottom:.2rem}
+.stat{padding:1rem 1.1rem .2rem;background:var(--cream);box-shadow:2px 3px 0 rgba(42,31,21,.25);border-top:3px solid var(--navy)}
+.stat h3{font-size:1.5rem;color:var(--navy);margin-bottom:.3rem}
+.stat p{font-size:.97rem}
+.stat dl{margin:0 0 .8rem;font-size:.97rem}
+.stat dt{display:inline-block;margin-top:.5rem;padding:0 .45rem;background:var(--navy);color:var(--cream);font-size:.86rem;border-radius:2px}
+.stat dd{margin:.15rem 0 0}
+
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}
+.filters button{font:inherit;font-size:.95rem;padding:.2rem .8rem;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:2px;cursor:pointer}
+.filters button.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.count{color:var(--dim);font-size:.95rem;margin:0 0 .9rem}
+.person{display:grid;grid-template-columns:3.6rem 1fr;gap:.2rem .8rem;padding:.9rem 1rem .5rem;background:var(--cream);box-shadow:2px 3px 0 rgba(42,31,21,.25)}
+.person[hidden]{display:none}
+.tile{width:3.6rem;height:3.6rem;display:flex;align-items:center;justify-content:center;font-family:"Song Myung",serif;font-size:2rem;color:var(--cream);background:var(--c);border:2px solid rgba(42,31,21,.55);box-shadow:inset 0 0 0 3px rgba(247,239,217,.25)}
+.person.human{--c:var(--c-navy)}.person.elf{--c:var(--c-teal)}.person.dwarf{--c:var(--c-wine)}.person.orc{--c:var(--c-moss)}.person.scale{--c:var(--c-gold)}
+.person h3{font-size:1.35rem}
+.person .meta{margin:0;color:var(--c);font-size:.9rem;font-weight:700}
+.person .role{margin:0 0 .4rem;font-size:.95rem;color:var(--dim)}
+.person .desc,.person blockquote{grid-column:1/-1;font-size:.97rem}
+.person .desc{margin:.2rem 0 .4rem}
+.person blockquote{margin:0 0 .5rem;padding:.1rem 0 .1rem .8rem;border-left:3px solid var(--c);font-family:"Nanum Pen Script",cursive;font-size:1.4rem;line-height:1.35;color:var(--ink)}
+
+.form{margin:.6rem 0 1.2rem;padding:1rem 1.2rem;background:var(--cream);border:1px solid rgba(42,31,21,.5);font-family:"Nanum Pen Script",cursive;font-size:1.4rem;line-height:1.5}
+footer{text-align:center;padding:1rem 1rem 3.4rem;color:var(--parch2)}
+footer .end{font-family:"Nanum Pen Script",cursive;font-size:1.9rem;color:#f0d9a0;margin:0 0 .6rem}
+footer small{color:#a8946f}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  header{padding:2.6rem .8rem 2rem}
+  section{padding:1.7rem 1rem 1rem}
+  h2{font-size:1.6rem}
+  h2 small{display:block;margin:.1rem 0 0}
+  .ladder li{grid-template-columns:1.8rem 1fr}
+  .ladder span{grid-column:2}
+  .nums b{font-size:1.6rem}
+  .nums span{font-size:.82rem}
+  nav a{padding:.55rem .5rem;font-size:.95rem}
+  .old{font-size:.72rem}
+}
+</style>
+<script>document.documentElement.className="js";</script>
+</head>
+<body class="locked">
+
+<div id="gate" role="dialog" aria-label="외발 거위 여관 게시판">
+  <div class="board">
+    <div class="old a" aria-hidden="true">공작군 징집 공고<br>열여섯부터 마흔까지</div>
+    <div class="old b" aria-hidden="true">왕녀파 기사 모집<br>공을 세운 자, 이름을 묻지 않음</div>
+    <div class="old c" aria-hidden="true">연맹 용병 계약<br>급료는 어음으로</div>
+    <div class="note"><p class="hand">산적 막을 사람 구함.<br>사례 은화 다섯 닢.<br>마을 전체가 모은 돈임.</p></div>
+    <p class="gateline">“붙인 지 사흘 됐어. 읽은 사람은 많아. 떼 간 사람은 없고.”<b>갈대여울, 외발 거위 여관의 게시판</b></p>
+    <button id="tear" type="button">쪽지 떼기</button>
+  </div>
+</div>
+
+<header>
+  <div class="flag">하르셀 왕국 · 다섯 번째 늦가을</div>
+  <h1><img src="images/title.png" width="822" height="459" alt="빈 왕좌, 앉을 사람 구함"></h1>
+  <p class="one">왕좌가 다섯 해째 비었습니다. 지원은 여관에서.</p>
+  <p class="genre">무게 여섯, 웃음 넷의 중세 판타지 군상극</p>
+  <ul class="nums"><li><b>20</b><span>등장인물</span></li><li><b>5</b><span>세력</span></li><li><b>5</b><span>종족</span></li><li><b>10</b><span>엔딩</span></li></ul>
+</header>
+
+<nav aria-label="차례">
+  <a href="#world">세계</a><a href="#sides">세력</a><a href="#places">장소</a><a href="#rise">오르는 길</a><a href="#stats">수치</a><a href="#people">인물</a><a href="#start">시작</a>
+  <span class="play" aria-disabled="true" title="아직 공개 전입니다">크랙에서 플레이 · 공개 예정</span>
+</nav>
+
+<main>
+<section id="world">
+  <h2>왕좌가 비어 있습니다 <small>다섯 해째</small></h2>
+  <p>왕이 죽고 다섯 해째, 하르셀 왕국의 왕좌는 비어 있습니다. 왕도는 왕의 동생인 공작이 쥐었지만 옥좌에는 앉지 않았고, 죽은 왕의 맏딸은 남서쪽 숲 가장자리에서 깃발을 지킵니다. 북쪽 해안의 자유도시들은 양쪽에 칼과 투석기를 팔고, 새벽종 기사단은 마법사를 사냥한다며 땅을 넓히고, 동쪽 초원의 오크 부족들은 스무 해 전 빼앗긴 강가의 땅을 되찾으려 제 뜻으로 일어났습니다.</p><p>다섯 해 싸움에 다들 지쳤습니다. 영주들은 줄을 서지 않고 버티고, 급료를 못 받은 병사들은 산적이 되고, 마을은 제 곡식을 지킬 사람을 은화 몇 닢으로 구합니다. 그래서 지금은, 이름 없는 사람에게도 틈이 있습니다.</p><p>당신은 그 이름 없는 사람입니다. 국경 마을 갈대여울의 외발 거위 여관, 게시판의 쪽지 한 장에서 시작해 동료를 모으고, 계약을 받고, 땅을 얻고, 마침내 깃발을 올립니다. 왕좌에 앉을 수도, 누군가를 앉힐 수도, 다 버리고 바다를 건널 수도 있습니다.</p>
+  <h3 class="sub">어쩌다 이렇게 되었나</h3>
+  <ul class="plain"><li>다섯 해 전 어느 밤, 하르셀의 왕이 왕도 밖에서 죽었습니다. 몸에 상처가 없었습니다. 그래서 소문이 셋입니다. 공작이 형을 독살했다, 엘프가 마법을 썼다, 숨은 마법사의 짓이다. 아무도 확인하지 못했습니다.</li><li>왕의 동생 카덴 공작은 가장 큰 군대로 곧장 왕도를 쥐었습니다. 죽은 왕의 맏딸 아델린은 정통을 내세워 일어났고, 서쪽 숲의 엘프 왕국 나엘리아가 옛 맹약을 따라 그녀 곁에 섰습니다. 그 틈에 북쪽 자유도시들은 장사를, 새벽종 기사단은 땅 넓히기를, 동쪽 초원의 일곱 천막은 옛 땅 되찾기를 시작했습니다.</li><li>그렇게 다섯 해. 누구도 이기지 못했고, 왕좌는 비어 있습니다.</li></ul>
+  <h3 class="sub">전쟁 속에서 사는 법</h3>
+  <ul class="plain"><li><b>돈</b> 은화를 씁니다. 큰 거래는 저울 연맹의 어음으로 합니다. 마을 하나가 모은 사례가 은화 다섯 닢이고, 여관 방 하룻밤과 끼니가 한두 닢입니다.</li><li><b>일</b> 농사와 장사는 이어지지만 징집관이 마을의 젊은이를 데려갑니다. 급료가 밀리면 병사는 떠나고, 굶으면 약탈합니다. 탈영병은 산적이 됩니다. 그래서 칼 쓸 줄 아는 사람에게는 늘 일이 있습니다. 산적 막기, 대상 호위, 길 안내, 용병 계약.</li><li><b>소식</b> 휴대폰도 신문도 없습니다. 소식은 전령과 행상과 음유시인의 노래로 오고, 사흘에서 열흘 늦으며, 가끔 틀립니다.</li><li><b>하루와 계절</b> 해가 뜨면 길을 걷고 해가 지면 여관이나 모닥불을 찾습니다. 겨울에는 행군이 멎고 곡식값이 뜁니다. 이야기는 다섯 번째 늦가을에 시작합니다. 겨울이 오기 전입니다.</li><li><b>여관 게시판</b> 마을마다 여관이 있고 여관마다 게시판이 있습니다. 공작의 징집 공고, 왕녀파의 기사 모집, 연맹의 용병 계약, 그리고 마을 사람들이 붙인 작은 구인 쪽지. 떠돌이의 일은 대개 여기서 시작합니다.</li></ul>
+  <h3 class="sub">다섯 종족</h3>
+  <ul class="plain"><li><b>사람</b> 왕국 사람 대부분. 다섯 세력 가운데 넷의 중심입니다.</li><li><b>엘프</b> 길고 뾰족한 귀. 수백 년을 삽니다. 서쪽 숲의 나엘리아가 고향입니다.</li><li><b>드워프</b> 짙은 수염, 넓은 어깨. 모루산의 상회와 장인들. 성벽과 투석기와 다리를 만듭니다.</li><li><b>오크</b> 회록색 피부와 아래턱의 작은 엄니. 동쪽 초원의 일곱 부족이고, 국경 마을 갈대여울에는 사람과 섞여 사는 이웃도 많습니다. 악당 종족이 아닙니다. 그들의 싸움에도 까닭이 있습니다.</li><li><b>비늘족</b> 용의 피가 섞였다는 족속. 눈가에서 목으로 이어지는 비늘 띠가 있습니다. 북쪽 잿등 고원에 살고 어느 편에도 서지 않습니다.</li><li><b>마법</b> 드물고 비쌉니다. 마법사 한 명이 부대 하나만큼 무겁습니다. 대신 새벽종 기사단에 쫓깁니다.</li></ul>
+</section>
+
+<section id="sides">
+  <h2>다섯 세력 <small>고용주도, 동맹도, 적도 됩니다</small></h2>
+  <div class="grid"><article class="fac navy"><h3>왕녀파</h3><p class="lead">왕녀 아델린</p><dl><dt>쥔 것</dt><dd>정통과 엘프와의 옛 맹약</dd><dt>바라는 것</dt><dd>왕좌를 되찾는 것</dd></dl><p>다섯 해째 지는 쪽이라 병사보다 명분이 많고 가장 가난합니다. 대신 이름 없는 사람도 공을 세우면 기사로 올려 줍니다.</p></article><article class="fac wine"><h3>카덴 공작</h3><p class="lead">공작 레오반</p><dl><dt>쥔 것</dt><dd>대륙에서 가장 큰 상비군과 왕도</dd><dt>바라는 것</dt><dd>왕국이 무너지지 않는 것</dd></dl><p>급료를 제때 주는 유일한 고용주지만 더러운 일을 맡깁니다. '형을 죽였다'는 소문에 다섯 해째 대꾸하지 않습니다.</p></article><article class="fac teal"><h3>저울 연맹</h3><p class="lead">의장 코넬리아</p><dl><dt>쥔 것</dt><dd>돈과 바닷길, 드워프 상회의 공성 기계</dd><dt>바라는 것</dt><dd>장사</dd></dl><p>왕이 누구든 상관없고 전쟁이 길수록 법니다. 용병 계약을 가장 많이 냅니다.</p></article><article class="fac gold"><h3>새벽종 기사단</h3><p class="lead">기사단장 알베른</p><dl><dt>쥔 것</dt><dd>신앙과 중기병과 보급</dd><dt>바라는 것</dt><dd>북쪽 땅</dd></dl><p>마법을 '종소리를 흐리는 것'이라 부르며 마법사를 사냥합니다. 신앙을 맹세하면 보급을 주지만, 마법사 동료가 있으면 적이 됩니다.</p></article><article class="fac moss"><h3>일곱 천막</h3><p class="lead">족장 하샤</p><dl><dt>쥔 것</dt><dd>초원의 기병과 도끼 전사</dd><dt>바라는 것</dt><dd>스무 해 전 빼앗긴 강가의 땅, 조상의 무덤이 있는 곳</dd></dl><p>누구의 용병도 아니고 제 뜻으로 싸웁니다. 땅의 경계를 존중하는 사람과는 손을 잡습니다.</p></article></div>
+  <h3 class="sub">사이와 그 밖</h3>
+  <ul class="plain"><li><b>서로의 사이</b> 왕녀파와 공작은 원수입니다. 공작은 조카인 왕녀를 죽이지 않고 혼인으로 묶으려 합니다. 공작과 일곱 천막도 원수입니다. 공작에게 그 강가는 왕국의 곡창이고, 일곱 천막에게는 무덤이 있는 땅입니다. 연맹은 모두에게 팝니다. 왕녀파에는 외상으로, 공작에게는 현금으로. 기사단은 겉으로 왕녀파를 지지하지만 엘프의 마법을 이단이라 여깁니다. 한쪽과 가까워지면 다른 쪽이 움직입니다.</li><li><b>그 밖</b> 산적과 패잔병 무리, 어느 편에도 서지 않은 영주들. 북쪽 서리목의 변경백, 남쪽 볕고을의 포도밭 영주, 병사 열둘을 거느린 종달새 성의 영주, 잿등 고원의 비늘족 족장. 당신이 끌어올 수 있는 땅입니다.</li></ul>
+</section>
+
+<section id="places">
+  <h2>다니실 곳 <small>길은 깁니다</small></h2>
+  <div class="grid"><article class="place p0"><h3>갈대여울</h3><p>동쪽 국경의 마을. 사람과 오크가 섞여 삽니다. 사흘에 한 번 새벽마다 산적이 곡식 창고를 텁니다.</p></article><article class="place p1"><h3>외발 거위 여관</h3><p>갈대여울의 여관. 문 위 나무 거위는 다리가 하나입니다. 나머지 하나는 다섯 해 전 겨울 누가 땔감으로 떼어 갔습니다. 화덕 앞에서는 오크 짐꾼과 사람 행상이 한 냄비의 국을 나눠 먹습니다.</p></article><article class="place p2"><h3>왕도 세인홀</h3><p>하르셀의 왕도. 삼중 성벽은 아무도 무너뜨린 적이 없습니다. 다섯 해째 공작이 쥐고 있고, 공작은 빈 옥좌 옆 작은 의자에서 일을 봅니다. 거리에서 '형을 죽인 공작' 노래를 부르다 잡혀간 사람이 많습니다.</p></article><article class="place p3"><h3>포르텐</h3><p>북쪽 해안 자유도시들의 맹주 도시. 저울 깃발이 걸린 부두와 의회가 있습니다.</p></article><article class="place p4"><h3>모루산</h3><p>드워프 상회와 장인들의 산. 연맹과 거래합니다.</p></article><article class="place p0"><h3>나엘리아</h3><p>서쪽 숲의 엘프 왕국. 하르셀 왕가와 옛 맹약이 있습니다.</p></article><article class="place p1"><h3>동쪽 초원</h3><p>일곱 천막의 땅. 그 끝에 그들이 되찾으려는 강가가 있습니다.</p></article><article class="place p2"><h3>잿등 고원과 잿빛 봉우리</h3><p>북쪽 끝. 비늘족이 봉우리를 지키고, 서리목 변경령이 그리로 가는 길을 막습니다. 눈이 녹지 않습니다. 요즘 밤마다 봉우리 위 하늘이 붉다는 말이 돕니다.</p></article><article class="place p3"><h3>서리목 변경령, 볕고을, 종달새 성</h3><p>어느 편도 아닌 영주들의 땅. 겨울을 걱정하는 북쪽, 포도밭의 남쪽, 빚이 성보다 많은 작은 성.</p></article></div>
+</section>
+
+<section id="rise">
+  <h2>오르는 길 <small>떠돌이에서 깃발까지</small></h2>
+  <h3 class="sub">당신의 자리</h3>
+  <ul class="plain"><li>당신은 은화 몇 닢을 가진 이름 없는 떠돌이입니다. 어느 세력에도 속하지 않은 채 시작합니다. 출신은 무엇이든 됩니다. 패잔병, 몰락한 기사 집안, 사냥꾼, 대상 호위, 도망친 견습 마법사.</li><li>다섯 세력은 처음엔 당신을 모릅니다. 이기고, 약속을 지키고, 땅을 얻으면 그들이 값을 매기기 시작합니다. 고용주도 동맹도 적도 됩니다.</li><li>끝에 가서는 당신이 여섯째 세력이 됩니다. 그다음은 당신이 정합니다.</li></ul>
+  <h3 class="sub">격 다섯 단계</h3>
+  <ol class="ladder"><li><b>떠돌이</b><span>혼자. 칼 한 자루와 그림자 하나. 일은 여관 게시판의 쪽지에서 옵니다.</span></li><li><b>무리</b><span>동료 몇. 모닥불 하나에 둘러앉고 서로 이름을 다 압니다.</span></li><li><b>용병대</b><span>첫 계약서와 무리의 이름. 세력들이 값을 매기기 시작합니다.</span></li><li><b>영주</b><span>마을이나 성 하나. 첫 세금, 첫 재판, 겨울 걱정. 왕좌 다툼에 낄 수 있습니다.</span></li><li><b>세력</b><span>깃발을 올리고 영주들이 서약합니다. 다섯 세력이 당신을 여섯째로 셉니다.</span></li></ol>
+  <ul class="plain"><li>오르는 길은 이긴 싸움, 지킨 약속, 얻은 땅뿐입니다. 높아질수록 고용주도 적도 커지고, 떠돌이 시절 동료는 높아진 당신을 예전처럼 대해도 될지 고민합니다.</li><li>큰 싸움에서는 지휘를 고릅니다. 돌격, 매복, 포위, 협상. 마법사 동료가 있으면 주문 지원도. 수, 지형, 날씨, 사기, 적장의 솜씨로 판가름 나고 늘 이기지는 않습니다.</li></ul>
+</section>
+
+<section id="stats">
+  <h2>상태창의 숫자 일곱 <small>장부는 거짓말을 안 합니다</small></h2>
+  <p>응답마다 끝에 상태창(하단 기록)이 붙고, 그 '[스탯]' 줄에 숫자 일곱 개가 적힙니다. 당신이 선 자리, 이름이 퍼진 정도, 따르는 사람 수, 돈, 먹을 것, 무리의 마음, 당신의 몸입니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
+  <p>여관에 든 첫날은 격 0, 명성 0, 병력 1(당신), 은화 3, 식량 3, 사기 60, 기운 80입니다. 명부의 '가진 것'에 은화를 적으면 그 수로 시작합니다. 먼 길을 걸어 와서 기운이 조금 빠져 있습니다.</p>
+  <div class="ledger"><span class="cap">상태창 머리줄</span>[늦가을 1일째｜1턴｜17:24｜갈대여울, 외발 거위 여관]</div>
+  <p>계절과 날, 턴, 시각, 있는 곳입니다. 턴은 응답마다 하나씩 늘고, 시각은 그 턴에 한 일만큼 흐릅니다.</p>
+  <div class="ledger"><span class="cap">명부를 낸 직후</span>[스탯]: 격 0｜명성 0｜병력 1｜은화 5｜식량 3｜사기 60｜기운 80</div>
+  <div class="ledger"><span class="cap">산적을 막아 낸 응답(보기)</span>[스탯]: 격 5(+5 첫 동료)｜명성 3(+3 마을을 지킴)｜병력 2(+1 고샤)｜은화 10(+5 사례)｜식량 3｜사기 70(+10 이긴 싸움)｜기운 68(-12 싸움)</div>
+  <div class="grid"><article class="stat"><h3>격</h3><p>당신이 선 자리. 0에서 100까지입니다.</p><dl><dt>오를 때</dt><dd>첫 동료가 들어올 때, 동료가 늘 때, 계약을 끝낼 때, 큰 싸움에 이길 때, 마을이나 성을 얻을 때, 영주가 서약하고 붙을 때.</dd><dt>내릴 때</dt><dd>크게 지거나 땅을 잃을 때.</dd><dt>반응</dt><dd>낮을 때는 떠돌이나 작은 무리라 일이 게시판 쪽지에서 옵니다. 오르면 용병대, 영주, 세력이 되고, 단계가 오를 때마다 그 장면이 하나 펼쳐집니다(처음 함께 먹는 밤, 첫 계약서, 첫 세금과 첫 재판, 깃발을 올리는 날).</dd></dl></article><article class="stat"><h3>명성</h3><p>이름이 얼마나 퍼졌는가. 0에서 100까지입니다.</p><dl><dt>오를 때</dt><dd>이긴 싸움, 지킨 약속, 살린 마을, 그리고 노래와 소문.</dd><dt>내릴 때</dt><dd>약탈, 계약 파기, 배신, 도망.</dd><dt>반응</dt><dd>낮으면 여관 주인도 이름을 잊습니다. 오르면 국경 마을들에 과장 섞인 이야기가 돌고, 영주들이 이름을 알고, 마침내 음유시인들이 노래합니다. 높을수록 세력들이 먼저 찾아오고 적도 먼저 노립니다.</dd></dl></article><article class="stat"><h3>병력</h3><p>당신을 따라 싸우는 사람 수(당신 포함).</p><dl><dt>오를 때</dt><dd>동료와 부하가 들어올 때, 모병과 항복병, 영주가 서약하면 그 군만큼.</dd><dt>내릴 때</dt><dd>싸움마다 진 만큼, 그리고 사기가 바닥이면 밤마다 탈영으로.</dd><dt>반응</dt><dd>혼자일 때는 칼 한 자루, 한 줌일 때는 모닥불 하나에 둘러앉습니다. 부대가 되면 급료와 식량이 큰일이 되고, 군이 되면 한 번 움직일 때 길이 막힙니다.</dd></dl></article><article class="stat"><h3>은화</h3><p>가진 돈.</p><dl><dt>오를 때</dt><dd>일감과 계약의 사례, 영주가 되면 보름마다 세금.</dd><dt>내릴 때</dt><dd>끼니와 방값은 한 닢씩, 무리가 생기면 보름마다 급료, 물자와 수리와 뇌물은 낸 만큼. 바닥나면 급료가 밀려 사기가 떨어집니다.</dd><dt>반응</dt><dd>빈털터리일 때는 방값도 아슬하고, 몇 닢이면 무리를 한 철 먹입니다. 금고가 차면 계약을 고를 수 있고 연맹이 외상을 줍니다. 군자금이 되면 성벽을 고치고 군을 삽니다.</dd></dl></article><article class="stat"><h3>식량</h3><p>무리 전원이 하루 먹을 양을 1로 셉니다. 날이 바뀔 때 1씩 줄고, 행군하거나 싸운 날은 2씩 줍니다. 사거나 거두거나 얻으면 늘어납니다. 겨울에는 거둘 곳이 없습니다.</p><dl><dt>반응</dt><dd>넉넉하면 모닥불에 웃음이 돌고 남에게 나눌 수 있습니다. 빠듯하면 하루 한 끼라 사냥과 흥정이 일이 됩니다. 바닥나면 국이 물이 되고 무리의 사기가 날마다 떨어집니다.</dd></dl></article><article class="stat"><h3>사기</h3><p>무리의 마음. 0에서 100까지입니다. 혼자일 때는 당신의 마음입니다.</p><dl><dt>오를 때</dt><dd>이긴 싸움, 제때 나간 급료, 배부르거나 푹 쉰 밤, 당신이 앞에 선 날.</dd><dt>내릴 때</dt><dd>진 싸움, 밀린 급료, 굶주림, 동료의 죽음이나 떠남.</dd><dt>반응</dt><dd>드높으면 허풍이 노래가 되고 먼저 앞에 서겠다는 사람이 나옵니다. 흔들리면 불평이 크게 들리고 명령이 두 번 필요합니다. 바닥이면 밤마다 누가 짐을 싸고, 끝내 무리가 흩어질 수 있습니다.</dd></dl></article><article class="stat"><h3>기운</h3><p>당신의 몸과 기력. 0에서 100까지입니다.</p><dl><dt>내릴 때</dt><dd>싸움, 굶주림, 밤샘, 강행군. 크게 다치면 한 번에 많이 깎입니다.</dd><dt>오를 때</dt><dd>끼니, 간식이나 약, 한숨 돌리기, 하룻밤 잠(노숙은 조금만), 의원이나 치유 마법. 먹고 자고 치료받으면 꼭 오릅니다. 다친 곳은 숫자 대신 상태창의 '[몸]' 줄에 말로 적히고 나을 때까지 남습니다.</dd><dt>반응</dt><dd>떨어지면 다친 티가 나고 싸움이 불리해집니다. 바닥 가까이면 서 있기도 버겁습니다.</dd></dl></article></div>
+  <p style="margin-top:1.2rem">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
+</section>
+
+<section id="people">
+  <h2>등장인물 스무 명 <small>전원 동료가 될 수 있습니다</small></h2>
+  <p>당신의 성별은 자유이고, 스무 명 누구와도 가까워질 수 있습니다. 로맨스는 원하실 때만 진전됩니다. 등장인물은 전원 성인입니다.</p>
+  <div class="filters" role="group" aria-label="만나는 때로 거르기"><button type="button" class="on" data-f="group" data-v="all">전체</button><button type="button" data-f="group" data-v="road">떠돌이 시절</button><button type="button" data-f="group" data-v="face">세력의 얼굴</button><button type="button" data-f="group" data-v="lord">어느 편도 아닌 영주</button></div>
+  <div class="filters" role="group" aria-label="종족으로 거르기"><button type="button" class="on" data-f="race" data-v="all">모든 종족</button><button type="button" data-f="race" data-v="human">사람</button><button type="button" data-f="race" data-v="elf">엘프</button><button type="button" data-f="race" data-v="dwarf">드워프</button><button type="button" data-f="race" data-v="orc">오크</button><button type="button" data-f="race" data-v="scale">비늘족</button></div>
+  <p class="count" id="count" aria-live="polite">스무 명</p>
+  <div class="grid" id="roster"><article class="person orc" data-group="road" data-race="orc"><div class="tile" aria-hidden="true">고</div><div class="who"><h3>고샤</h3><p class="meta">여 · 23 · 오크</p><p class="role">외발 거위 여관의 딸</p></div><p class="desc">빠른 반말로 따지고, 결국 거든다. 아무도 안 나서서 화가 난 채 산적 일을 들고 온다.</p><blockquote>“잠깐, 산적 마흔을 우리 셋이? 그게 말이 돼?”</blockquote></article><article class="person dwarf" data-group="road" data-race="dwarf"><div class="tile" aria-hidden="true">말</div><div class="who"><h3>말코</h3><p class="meta">남 · 41 · 드워프</p><p class="role">갈대여울을 터는 산적 우두머리</p></div><p class="desc">걸걸한 반말, 거래엔 조건부터.</p><blockquote>“조건 셋. 내 애들 밥, 급료, 맨 앞엔 안 세운다.”</blockquote></article><article class="person human" data-group="road" data-race="human"><div class="tile" aria-hidden="true">로</div><div class="who"><h3>로웬</h3><p class="meta">남 · 27 · 사람</p><p class="role">음유시인 겸 검객</p></div><p class="desc">가볍게 굴고 진지한 물음엔 가끔 노래로 답한다. 당신의 첫 싸움을 노래로 짓겠다며 따라온다.</p><blockquote>“왕이 누구냐고? 술값 내는 사람이지.”</blockquote></article><article class="person elf" data-group="road" data-race="elf"><div class="tile" aria-hidden="true">타</div><div class="who"><h3>타엘린</h3><p class="meta">남 · 겉 28(300) · 엘프</p><p class="role">주군을 잃은 기사</p></div><p class="desc">300년 묵은 궁정 말투로 누구에게나 똑같이 정중하다. 모실 만한 사람인지 시험하러 따라온다.</p><blockquote>“산적 나리, 부디 먼저 물러나 주시옵소서.”</blockquote></article><article class="person scale" data-group="road" data-race="scale"><div class="tile" aria-hidden="true">노</div><div class="who"><h3>노엘</h3><p class="meta">남 · 25 · 비늘족</p><p class="role">기사단에 쫓기는 불 마법사</p></div><p class="desc">손꼽히게 센데 큰 싸움엔 먼저 숨었다 돌아온다.</p><blockquote>“도망간 게 아니라 각도를… 네, 도망간 거예요.”</blockquote></article><article class="person elf" data-group="road" data-race="elf"><div class="tile" aria-hidden="true">셀</div><div class="who"><h3>셀린</h3><p class="meta">여 · 겉 35(180) · 엘프</p><p class="role">숲의 마녀</p></div><p class="desc">놀리는 반말, 대가는 은화가 아니라 기억이나 비밀. 상처를 고쳐 주겠다며 흥정하러 온다.</p><blockquote>“값은? 은화 말고. 어젯밤 무슨 꿈 꿨어?”</blockquote></article><article class="person human" data-group="road" data-race="human"><div class="tile" aria-hidden="true">카</div><div class="who"><h3>카린</h3><p class="meta">여 · 30 · 사람</p><p class="role">혼자 남은 용병대장</p></div><p class="desc">이명을 자칭하는 선언조, 실력은 진짜. 대련을 걸어 온다.</p><blockquote>“들어라! 이 몸은 새벽을 가르는 칼날, 붉은 폭풍 카린이다!”</blockquote></article><article class="person human" data-group="face" data-race="human"><div class="tile" aria-hidden="true">아</div><div class="who"><h3>아델린</h3><p class="meta">여 · 24 · 사람</p><p class="role">왕녀파의 우두머리, 죽은 왕의 맏딸</p></div><p class="desc">조용하고 짧게 말한다. 공을 세운 당신을 직접 부른다.</p><blockquote>“저는 전투를 모릅니다. 그러니 묻겠습니다. 어디로 가야 덜 죽습니까.”</blockquote></article><article class="person elf" data-group="face" data-race="elf"><div class="tile" aria-hidden="true">이</div><div class="who"><h3>이벨</h3><p class="meta">여 · 겉 30(210) · 엘프</p><p class="role">나엘리아의 사절, 왕녀의 책사</p></div><p class="desc">느리고 정확하게, 중요한 답엔 조건을 붙인다.</p><blockquote>“답해 드릴게요. 당신이 그 길로 가지 않는다면요.”</blockquote></article><article class="person human" data-group="face" data-race="human"><div class="tile" aria-hidden="true">레</div><div class="who"><h3>레오반</h3><p class="meta">남 · 45 · 사람</p><p class="role">카덴 공작, 왕의 동생</p></div><p class="desc">짧은 군대식 말투, 가끔 지도 위 말을 옮겨 답한다. 이기는 무명 지휘관을 사러 온다.</p><blockquote>“거기 서게. 다리를 끊으면 사흘 번다.”</blockquote></article><article class="person orc" data-group="face" data-race="orc"><div class="tile" aria-hidden="true">하</div><div class="who"><h3>하샤</h3><p class="meta">여 · 33 · 오크</p><p class="role">일곱 천막의 족장</p></div><p class="desc">시원한 반말로 상대를 "그대"라 부르고 중요한 말은 조항으로 나눈다.</p><blockquote>“첫째, 강가는 우리 땅이다. 둘째, 그대는 손님이다.”</blockquote></article><article class="person orc" data-group="face" data-race="orc"><div class="tile" aria-hidden="true">바</div><div class="who"><h3>바르토</h3><p class="meta">남 · 38 · 오크</p><p class="role">일곱 천막의 협상관</p></div><p class="desc">사람의 예법을 사람보다 잘 안다. 첫 만남에 인사를 세 번 한다.</p><blockquote>“무례는 저쪽이 했습니다. 저희는 기다리겠습니다.”</blockquote></article><article class="person human" data-group="face" data-race="human"><div class="tile" aria-hidden="true">코</div><div class="who"><h3>코넬리아</h3><p class="meta">여 · 39 · 사람</p><p class="role">저울 연맹 의장</p></div><p class="desc">공석엔 우아하고 사석엔 늘어진다. 이름 없는 용병대에 첫 계약서를 내민다.</p><blockquote>“계약 조건은 이쪽 서류에 있습니다. 읽고 오시지요.”</blockquote></article><article class="person dwarf" data-group="face" data-race="dwarf"><div class="tile" aria-hidden="true">돌</div><div class="who"><h3>돌반</h3><p class="meta">남 · 52 · 드워프</p><p class="role">공성 장인</p></div><p class="desc">투덜대며 거절하고 다음 날 완성품을 둔다.</p><blockquote>“귀찮게. 투석기를 또? 지난번 건 어쨌는데.”</blockquote></article><article class="person human" data-group="face" data-race="human"><div class="tile" aria-hidden="true">알</div><div class="who"><h3>알베른</h3><p class="meta">남 · 42 · 사람</p><p class="role">새벽종 기사단장</p></div><p class="desc">정중하고, 결정 앞에서 서약을 읊는다.</p><blockquote>“당신을 믿지 않는 것이 아닙니다. 서약이 허락하지 않을 뿐입니다.”</blockquote></article><article class="person human" data-group="face" data-race="human"><div class="tile" aria-hidden="true">마</div><div class="who"><h3>마리엘</h3><p class="meta">여 · 29 · 사람</p><p class="role">기사단의 이단 심문관</p></div><p class="desc">웃는 실눈, 상냥한 말씨, 칭찬으로 묻고 들은 것을 적는다.</p><blockquote>“어머, 그 로브 예쁘네요. 어디서 샀어요? 아, 적을게요.”</blockquote></article><article class="person scale" data-group="lord" data-race="scale"><div class="tile" aria-hidden="true">카</div><div class="who"><h3>카이렌</h3><p class="meta">남 · 34 · 비늘족</p><p class="role">북쪽 서리목의 변경백</p></div><p class="desc">낮고 짧게, 곡식부터 묻는다. 통행세로 곡식을 받는다.</p><blockquote>“왕이 누구든 겨울은 오네. 곡식은 몇 수레인가.”</blockquote></article><article class="person human" data-group="lord" data-race="human"><div class="tile" aria-hidden="true">발</div><div class="who"><h3>발렌틴</h3><p class="meta">남 · 28 · 사람</p><p class="role">볕고을의 포도밭 영주</p></div><p class="desc">들뜬 존댓말, 칭찬이 쉽게 나온다. 포도주를 팔러, 그리고 그냥 반가워서 찾아온다.</p><blockquote>“눈이 참 좋으시네요. 우리 포도밭도 예뻐 보이겠어요.”</blockquote></article><article class="person human" data-group="lord" data-race="human"><div class="tile" aria-hidden="true">로</div><div class="who"><h3>로젤린</h3><p class="meta">여 · 26 · 사람</p><p class="role">종달새 성의 영주, 병사 열둘</p></div><p class="desc">큰 소리로, 싸움이 나면 맨 앞에서 뛴다. 성 지킬 용병을 외상으로 구한다.</p><blockquote>“가요! 저쪽이 더 많다고요? 그럼 더 빨리 가요!”</blockquote></article><article class="person scale" data-group="lord" data-race="scale"><div class="tile" aria-hidden="true">이</div><div class="who"><h3>이스카</h3><p class="meta">여 · 31 · 비늘족</p><p class="role">잿등 고원의 족장</p></div><p class="desc">거친 반말, 용의 피로 열이 올라 남을 밀어낸다. 고원에서 내려와 당신의 무리를 찾아온다.</p><blockquote>“가까이 오지 마. 데여.”</blockquote></article></div>
+</section>
+
+<section id="start">
+  <h2>시작: 외발 거위 여관 <small>명부부터 적으시죠</small></h2>
+  <p>늦가을 1일째 저녁 5시 20분, 해 질 녘. 국경 마을 갈대여울의 외발 거위 여관. 게시판의 쪽지 앞에 선 당신에게 여관 딸 고샤가 국자를 든 채 다가와 떠돌이 명부를 내밉니다. "거짓말하면 방값 두 배야." 창가에서는 음유시인 로웬이 류트 줄을 튕기며 잔을 들어 보입니다.</p>
+  <div class="form">떠돌이 명부<br>나이 / 성별 / 종족:<br>출신:<br>가진 것:<br>기술:<br>온 까닭:</div>
+  <ul class="plain"><li>명부(한 번에 적습니다. 이름은 대화 프로필대로): 나이 / 성별 / 종족, 출신, 가진 것, 기술, 온 까닭. 빈칸은 되묻지 않고 '미기재'로 둡니다. 종족을 비우면 사람입니다.</li><li><b>지금 마을에 걸린 일</b> 산적이 사흘에 한 번 새벽에 곡식 창고를 텁니다. 내일 공작군 징집관이 온다는 소문이 돕니다. 북쪽 숲에서는 새벽종 기사단이 마녀를 찾습니다.</li><li><b>입력 보기</b> <code>*쪽지를 떼어 고샤에게 내민다.* 29 / 여 / 사람. 출신: 왕녀파 패잔병, 궁수. 가진 것: 활과 화살 열둘, 은화 세 닢. 기술: 활, 숨어 기다리기. 온 까닭: 갈 데가 없어서. "다섯 닢이면 화살값은 되겠네."</code></li></ul>
+  <h3 class="sub">할 수 있는 일</h3>
+  <ul class="plain"><li>응답 끝의 일감 셋 가운데 고르거나, 하고 싶은 일을 직접 적습니다.</li><li>동료를 모읍니다. 스무 명 모두 동료나 부하나 동맹이 될 수 있습니다.</li><li>다섯 세력과 계약하고, 손잡고, 등을 돌립니다. 한쪽과 가까워지면 다른 쪽이 움직입니다.</li><li>큰 싸움에서 지휘를 고릅니다.</li><li>일이 끝나면 한숨 돌립니다. 밥, 모닥불, 장터, 동료와의 사담.</li><li><b>단축어</b> /요약 · /사칭교정 · /무리점검 · /모닥불 · /한걸음 · /쉬어가기</li><li><b>플레이 팁</b> 채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요. 최대 출력량은 3배를 권합니다. 기록 칸이 잘리면 더 올려 주세요. 대사는 "큰따옴표", 행동은 *별표*로.</li></ul>
+</section>
+</main>
+
+<footer>
+  <p class="end">산적 막을 사람, 아직 구합니다.</p>
+  <span class="play" aria-disabled="true">크랙에서 플레이 · 공개 예정</span>
+  <p><small>〈빈 왕좌, 앉을 사람 구함〉 · 크랙(crack.wrtn.ai) 스토리 소개 · 등장인물은 전원 성인입니다</small></p>
+</footer>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),btn=document.getElementById('tear');
+  function open(){gate.classList.add('gone');document.body.classList.remove('locked');setTimeout(function(){gate.hidden=true;},1200);}
+  btn.addEventListener('click',open);
+  btn.focus();
+  var f={group:'all',race:'all'},cards=[].slice.call(document.querySelectorAll('.person')),count=document.getElementById('count');
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      f[b.dataset.f]=b.dataset.v;
+      b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+      var n=0;
+      cards.forEach(function(c){var ok=(f.group==='all'||c.dataset.group===f.group)&&(f.race==='all'||c.dataset.race===f.race);c.hidden=!ok;if(ok)n++;});
+      count.textContent=n?n+'명':'맞는 사람이 없습니다';
+    });
+  });
+})();
+</script>
+<noscript><style>body.locked{overflow:auto}</style></noscript>
+</body>
+</html>
