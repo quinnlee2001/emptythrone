@@ -50,9 +50,14 @@ code{font-family:ui-monospace,"D2Coding","Noto Sans Mono CJK KR",monospace;font-
 #tear:hover{background:#a23229}
 
 /* 머리 */
-header{position:relative;text-align:center;padding:3.6rem 1rem 2.6rem;color:var(--cream);
+header{position:relative;text-align:center;padding:4.2rem 1rem 2.6rem;color:var(--cream);
   background:radial-gradient(ellipse at 50% 0%,rgba(207,214,226,.16),transparent 62%),linear-gradient(180deg,var(--navy2),var(--navy) 55%,#17223f);border-bottom:6px solid var(--grain)}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--silver) 0 14px,transparent 14px 28px);opacity:.28}
+.hub{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border:1px solid rgba(207,214,226,.55);background:rgba(10,16,34,.45);color:var(--silver);text-decoration:none;font-size:.95rem;white-space:nowrap}
+.hub:hover,.hub:focus-visible{color:#fff;border-color:#f0d9a0;background:rgba(10,16,34,.7)}
+.hub svg{width:1.1rem;height:1.1rem;flex-shrink:0}
+header .hub{position:absolute;top:.5rem;left:.6rem}
+footer .hub{border-color:#8a7455;color:var(--parch2);background:rgba(0,0,0,.25)}
 .flag{display:inline-block;margin-bottom:1.1rem;padding:.1rem 1rem;border:1px solid var(--silver);color:var(--silver);font-size:.92rem;letter-spacing:.24em}
 h1 img{display:block;width:min(100%,36rem);height:auto;margin:0 auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 .one{margin:1.2rem auto 0;font-size:1.2rem;color:#f0d9a0}
@@ -160,6 +165,7 @@ footer small{color:#a8946f}
 </div>
 
 <header>
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5V21"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r=".9" fill="currentColor"/></svg>다른 이야기 보기</a>
   <div class="flag">하르셀 왕국 · 다섯 번째 늦가을</div>
   <h1><img src="images/title.png" width="822" height="459" alt="빈 왕좌, 앉을 사람 구함"></h1>
   <p class="one">왕좌가 다섯 해째 비었습니다. 지원은 여관에서.</p>
@@ -239,6 +245,7 @@ footer small{color:#a8946f}
 <footer>
   <p class="end">산적 막을 사람, 아직 구합니다.</p>
   <span class="play" aria-disabled="true">크랙에서 플레이 · 공개 예정</span>
+  <p><a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5V21"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r=".9" fill="currentColor"/></svg>같은 제작자의 다른 이야기 모아 보기</a></p>
   <p><small>〈빈 왕좌, 앉을 사람 구함〉 · 크랙(crack.wrtn.ai) 스토리 소개 · 등장인물은 전원 성인입니다</small></p>
 </footer>
 
