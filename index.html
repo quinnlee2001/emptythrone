@@ -111,6 +111,11 @@ ul.plain b{color:var(--navy)}
 .stat{padding:1rem 1.1rem .2rem;background:var(--cream);box-shadow:2px 3px 0 rgba(42,31,21,.25);border-top:3px solid var(--navy)}
 .stat h3{font-size:1.5rem;color:var(--navy);margin-bottom:.3rem}
 .stat p{font-size:.97rem}
+.bonds{list-style:none;margin:1rem 0 .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.bonds li{flex:1 1 0;min-width:4.2rem;display:flex;flex-direction:column;align-items:center;padding:.55rem .2rem .45rem;background:var(--cream);box-shadow:2px 3px 0 rgba(42,31,21,.25);border-top:3px solid var(--navy)}
+.bonds .em{font-size:1.7rem;line-height:1.2}
+.bonds .nm{font-size:.86rem;margin-top:.2rem}
+.key{font-size:.95rem;color:#5a4a36}
 .stat dl{margin:0 0 .8rem;font-size:.97rem}
 .stat dt{display:inline-block;margin-top:.5rem;padding:0 .45rem;background:var(--navy);color:var(--cream);font-size:.86rem;border-radius:2px}
 .stat dd{margin:.15rem 0 0}
@@ -151,8 +156,6 @@ footer small{color:#a8946f}
   nav a{padding:.55rem .5rem;font-size:.95rem}
   .old{font-size:.72rem}
 }
-/* 본문은 양쪽 맞춤(2026-12-07 제작자). 가운데·오른쪽으로 둔 곳은 그대로다 */
-body{text-align:justify}
 </style>
 <script>document.documentElement.className="js";</script>
 </head>
@@ -179,7 +182,7 @@ body{text-align:justify}
 </header>
 
 <nav aria-label="차례">
-  <a href="#world">세계</a><a href="#sides">세력</a><a href="#places">장소</a><a href="#people">인물</a><a href="#start">시작</a><a href="#rise">오르는 길</a><a href="#stats">수치</a><a href="#play">할 일</a><a href="#enter">입장</a>
+  <a href="#world">세계</a><a href="#sides">세력</a><a href="#places">장소</a><a href="#people">인물</a><a href="#start">시작</a><a href="#rise">오르는 길</a><a href="#stats">수치</a><a href="#bonds">관계</a><a href="#play">할 일</a><a href="#enter">입장</a>
   <span class="play" aria-disabled="true" title="아직 공개 전입니다">크랙에서 플레이 · 공개 예정</span>
 </nav>
 
@@ -242,6 +245,14 @@ body{text-align:justify}
   <div class="ledger"><span class="cap">산적을 막아 낸 응답(보기)</span>[스탯]: 격 5(+5 첫 동료)｜명성 3(+3 마을을 지킴)｜병력 2(+1 고샤)｜은화 8(+5 사례)｜식량 3｜사기 70(+10 이긴 싸움)｜기운 68(-12 싸움)</div>
   <div class="grid"><article class="stat"><h3>격</h3><p>당신이 선 자리. 0에서 100까지입니다.</p><dl><dt>오를 때</dt><dd>첫 동료가 들어올 때, 동료가 늘 때, 계약을 끝낼 때, 큰 싸움에 이길 때, 마을이나 성을 얻을 때, 영주가 서약하고 붙을 때.</dd><dt>내릴 때</dt><dd>크게 지거나 땅을 잃을 때.</dd><dt>반응</dt><dd>낮을 때는 떠돌이나 작은 무리라 일이 게시판 쪽지에서 옵니다. 오르면 용병대, 영주, 세력이 되고, 단계가 오를 때마다 그 장면이 하나 펼쳐집니다(처음 함께 먹는 밤, 첫 계약서, 첫 세금과 첫 재판, 깃발을 올리는 날).</dd></dl></article><article class="stat"><h3>명성</h3><p>이름이 얼마나 퍼졌는가. 0에서 100까지입니다.</p><dl><dt>오를 때</dt><dd>이긴 싸움, 지킨 약속, 살린 마을, 그리고 노래와 소문.</dd><dt>내릴 때</dt><dd>약탈, 계약 파기, 배신, 도망.</dd><dt>반응</dt><dd>낮으면 여관 주인도 이름을 잊습니다. 오르면 국경 마을들에 과장 섞인 이야기가 돌고, 영주들이 이름을 알고, 마침내 음유시인들이 노래합니다. 높을수록 세력들이 먼저 찾아오고 적도 먼저 노립니다.</dd></dl></article><article class="stat"><h3>병력</h3><p>당신을 따라 싸우는 사람 수(당신 포함).</p><dl><dt>오를 때</dt><dd>동료와 부하가 들어올 때, 모병과 항복병, 영주가 서약하면 그 군만큼.</dd><dt>내릴 때</dt><dd>싸움마다 잃은 만큼, 그리고 사기가 바닥이면 밤마다 탈영으로.</dd><dt>반응</dt><dd>혼자일 때는 칼 한 자루, 한 줌일 때는 모닥불 하나에 둘러앉습니다. 부대가 되면 급료와 식량이 큰일이 되고, 군이 되면 한 번 움직일 때 길이 막힙니다.</dd></dl></article><article class="stat"><h3>은화</h3><p>가진 돈.</p><dl><dt>오를 때</dt><dd>일감과 계약의 사례, 영주가 되면 보름마다 세금.</dd><dt>내릴 때</dt><dd>끼니와 방값은 한 닢씩, 무리가 생기면 보름마다 급료, 물자와 수리와 뇌물은 낸 만큼. 바닥나면 급료가 밀려 사기가 떨어집니다.</dd><dt>반응</dt><dd>빈털터리일 때는 방값도 아슬하고, 주머니가 차면 무리를 한동안 먹입니다. 금고가 차면 계약을 고를 수 있고 연맹이 외상을 줍니다. 군자금이 되면 성벽을 고치고 군을 삽니다.</dd></dl></article><article class="stat"><h3>식량</h3><p>무리 전원이 하루 먹을 양을 1로 셉니다. 날이 바뀔 때 1씩 줄어들고, 행군하거나 싸운 날은 2씩 줄어듭니다. 사거나 거두거나 얻으면 늘어납니다. 겨울에는 거둘 곳이 없습니다.</p><dl><dt>반응</dt><dd>넉넉하면 모닥불에 웃음이 돌고 남에게 나눌 수 있습니다. 빠듯하면 하루 한 끼라 사냥과 흥정이 일이 됩니다. 바닥나면 국이 물이 되고 무리의 사기가 날마다 떨어집니다.</dd></dl></article><article class="stat"><h3>사기</h3><p>무리의 마음. 0에서 100까지입니다. 혼자일 때는 당신의 마음입니다.</p><dl><dt>오를 때</dt><dd>이긴 싸움, 제때 나간 급료, 배부르거나 푹 쉰 밤, 당신이 앞에 선 날.</dd><dt>내릴 때</dt><dd>진 싸움, 밀린 급료, 굶주림, 동료의 죽음이나 떠남.</dd><dt>반응</dt><dd>드높으면 허풍이 노래가 되고 먼저 앞에 서겠다는 사람이 나옵니다. 흔들리면 불평이 크게 들리고 명령이 두 번 필요합니다. 바닥이면 밤마다 누가 짐을 싸고, 끝내 무리가 흩어질 수 있습니다.</dd></dl></article><article class="stat"><h3>기운</h3><p>당신의 몸과 기력. 0에서 100까지입니다.</p><dl><dt>내릴 때</dt><dd>싸움, 굶주림, 밤샘, 강행군. 크게 다치면 한 번에 많이 깎입니다.</dd><dt>오를 때</dt><dd>끼니, 간식이나 약, 한숨 돌리기, 하룻밤 잠(노숙은 조금만), 의원이나 치유 마법. 먹고 자고 치료받으면 꼭 오릅니다. 다친 곳은 숫자 대신 상태창의 '[몸]' 줄에 말로 적히고 나을 때까지 남습니다.</dd><dt>반응</dt><dd>떨어지면 다친 티가 나고 싸움이 불리해집니다. 바닥 가까이면 서 있기도 버겁습니다.</dd></dl></article></div>
   <p style="margin-top:1.2rem">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
+</section>
+
+<section id="bonds">
+  <h2>관계의 변화 <small>얼굴에 다 쓰여 있습니다</small></h2>
+  <p>상태창의 [인연] 줄에는 만난 사람마다 이모지가 하나씩 붙습니다. 그 사람이 당신을 어떻게 보는지입니다. 처음엔 사람마다 다르게, 대개 경계나 탐색에서 시작합니다. 말이나 선물로는 움직이지 않고, 위기를 같이 넘기거나 비밀을 나누거나 약속을 지킬 때 한 칸씩 달라집니다. 하루에 한 칸까지입니다.</p>
+  <ol class="bonds"><li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li></ol>
+  <p class="key">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다. 한 번 붙으면 떨어지지 않고, 연모 위로는 이 열쇠가 있어야 오릅니다.</p>
+  <div class="ledger"><span class="cap">보기</span>[인연]: 고샤🙂｜말코😒｜로웬🤝🗝️</div>
 </section>
 
 <section id="play">
