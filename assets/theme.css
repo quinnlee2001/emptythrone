@@ -110,3 +110,9 @@ dialog.pm{background:var(--panel);border:2px solid var(--gold)}
 .pinned .muted{margin:0}
 footer.foot .last{font-weight:800}
 @media (prefers-reduced-motion:reduce){.manual>header,.pinned{transform:none}}
+/* 첫 화면 얼굴 줄(2026-12-19): 누구와 설레는지가 첫 화면에서 보이게 */
+.hero .faces{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin-top:1.3rem;text-decoration:none;color:var(--muted)}
+.hero .faces img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(214,170,90,.75);margin-left:-.7rem;background:#3a281c}
+.hero .faces img:first-child{margin-left:0}
+.hero .faces span{margin-left:.6rem;font-size:.95rem;font-weight:700}
+.hero .faces:hover span{color:var(--text)}
